@@ -1,0 +1,203 @@
+Mirza Law Associates — Website PRD
+
+# Product requirements
+
+**Project:** Mirza Law Associates bilingual website
+**Document purpose:** Implementation-ready brief for Gemini Antigravity
+**Status:** Draft — client and legal review required before publication
+**Deliverable:** Source code and deployable static website, not a Notion site
+
+## 1. Product vision
+
+Create a polished, approachable law-firm website that inspires trust among English- and Bangla-speaking visitors. The design should be simple and predominantly white, with restrained navy and gold drawn from the supplied logo. Make it immediately clear what the firm does, who leads it, and how a prospective client can make contact.
+
+**Primary action:** Contact the firm by phone or WhatsApp.
+**Secondary actions:** Email, Facebook, and directions.
+**Audience:** Individuals and families looking for legal help, including visitors using mobile phones and either language.
+**Success criteria:** Visitors can understand the practice areas, switch language, and reach a contact method without friction. Do not invent performance metrics or testimonials.
+
+## 2. Scope
+
+### In scope
+
+- A responsive, static, single-page marketing experience available in English and Bangla.
+- Clear navigation to About, Practice Areas, Chairman, and Contact sections.
+- A visible language switcher that changes all visitor-facing UI and content.
+- Real, licensed law-related stock photographs, plus a clearly labelled temporary stock portrait in the chairman section.
+- The supplied logo in the header and footer, and a favicon generated from that logo.
+- Clickable phone, WhatsApp, email, Facebook, and Google Maps links.
+- Accessibility, SEO, static export, and deployment documentation.
+
+### Out of scope for version 1
+
+- Backend, CMS, database, login, payment, live chat, booking system, or contact form.
+- Legal advice, detailed legal guides, case studies, testimonials, ratings, client logos, awards, success statistics, or promises of outcomes.
+- London office details, firm history, qualifications, affiliations, or claims of professional authorization unless the client separately confirms and approves them.
+
+## 3. Brand and design direction
+
+- **Overall mood:** Modern, calm, credible, professional, and welcoming — not intimidating or overly ornate.
+- **Palette:** White `#FFFFFF` for the main background; navy approximately `#112442` for headings and primary buttons; muted gold approximately `#B8964F` for small accents; light gray `#F5F6F8` for subtle section separation. Adjust to ensure accessible contrast. Never place small gold text on white unless it meets contrast requirements.
+- **Typography:** Pair a refined English heading face such as Libre Baskerville with a highly legible sans-serif body face. Use a high-quality Bengali font such as Noto Sans Bengali for Bangla text. Load fonts locally where practical, with suitable fallbacks. Do not force Latin display fonts onto Bangla text.
+- **Layout:** Generous whitespace, a consistent max-width container, restrained borders, subtle shadows, and a clear visual hierarchy. Prefer editorial photography over decorative icons or oversized scales-of-justice graphics.
+- **Interactions:** Simple hover and focus states, smooth section navigation only when reduced motion is not requested, and no intrusive animations or pop-ups.
+- **Mobile:** Single-column layouts, large readable Bengali text, tap targets of at least 44 × 44 CSS pixels, and no horizontal scrolling.
+
+## 4. Information architecture and proposed copy
+
+Create two statically exported routes, `/en/` and `/bn/`, with the same sections and layout. The root `/` must provide a deterministic English entry page with a visible link to Bangla; do not depend on server redirects or browser language detection. A language switch should preserve the current section fragment when possible. English is the default only because no preference was specified.
+
+The following copy is a starting point, not a statement of legal advice. A qualified lawyer and fluent Bengali reviewer must approve it before launch.
+
+### Header and navigation
+
+- Logo with firm name: **Mirza Law Associates** / **মির্জা ল’ অ্যাসোসিয়েটস**.
+- Navigation: About / পরিচিতি; Practice Areas / সেবার ক্ষেত্র; Chairman / চেয়ারম্যান; Contact / যোগাযোগ.
+- Prominent CTA: **Contact us** / **যোগাযোগ করুন**.
+- Language switch: **English | বাংলা**, visibly indicating the active language. Mobile navigation must be keyboard accessible and dismissible.
+
+### Hero
+
+- Eyebrow: **Mirza Law Associates** / **মির্জা ল’ অ্যাসোসিয়েটস**.
+- Heading: **Legal guidance with clarity and care** / **স্বচ্ছতা ও যত্নে আইনগত সহায়তা**.
+- Body: **Supporting clients with immigration, human rights, civil, criminal and revenue-related legal matters.** / **ইমিগ্রেশন, মানবাধিকার, দেওয়ানি, ফৌজদারি ও রাজস্ব-সংক্রান্ত বিষয়ে আইনগত সহায়তা।**
+- Primary CTA: **Call us** / **ফোন করুন** → phone link.
+- Secondary CTA: **WhatsApp** / **হোয়াটসঅ্যাপ** → WhatsApp link.
+- Use a real, appropriately licensed legal or architectural image; keep text highly legible and maintain a bright, white-led design.
+
+### About
+
+- Heading: **About the firm** / **আমাদের সম্পর্কে**.
+- Copy: **Mirza Law Associates is a law firm based in Dhaka. Contact us to discuss your legal matter and the assistance you may need.** / **মির্জা ল’ অ্যাসোসিয়েটস ঢাকাভিত্তিক একটি আইন প্রতিষ্ঠান। আপনার আইনগত বিষয় ও প্রয়োজনীয় সহায়তা নিয়ে আলোচনা করতে আমাদের সঙ্গে যোগাযোগ করুন।**
+- Do not invent years of experience, office history, case outcomes, or professional registrations.
+
+### Practice areas
+
+Present five equally weighted cards with concise, non-advisory descriptions and real photos used sparingly. No invented case statistics or jurisdiction-specific claims.
+
+1. **Immigration Law / ইমিগ্রেশন আইন** — **Guidance on immigration-related legal matters.** / **ইমিগ্রেশন-সংক্রান্ত আইনগত বিষয়ে সহায়তা।**
+2. **Human Rights / মানবাধিকার** — **Support concerning human-rights-related legal matters.** / **মানবাধিকার-সংক্রান্ত আইনগত বিষয়ে সহায়তা।**
+3. **Civil Law / দেওয়ানি আইন** — **Assistance with civil legal matters and disputes.** / **দেওয়ানি আইনগত বিষয় ও বিরোধে সহায়তা।**
+4. **Criminal Law / ফৌজদারি আইন** — **Assistance with criminal legal matters.** / **ফৌজদারি আইনগত বিষয়ে সহায়তা।**
+5. **Revenue Law / রাজস্ব আইন** — **Guidance on revenue-related legal matters.** / **রাজস্ব-সংক্রান্ত আইনগত বিষয়ে সহায়তা।**
+
+Add a small **Contact us about your matter / আপনার বিষয়ে যোগাযোগ করুন** CTA below the cards. These short service descriptions do not claim to summarize fundamental rights or specific laws.
+
+### Chairman
+
+- Heading: **Meet the Chairman** / **চেয়ারম্যান পরিচিতি**.
+- Name based on the provided business cards: **Barrister Mirza Zillur Rahman**. Ask the client to confirm the exact English name, Bengali spelling, chairman role, professional title and any regulatory details before publication. Until approved, use a neutral Bengali rendering as draft or keep the verified English spelling in both languages rather than inventing a spelling.
+- Use restrained placeholder biography copy only: **Contact the firm to learn more about its leadership and services.** / **প্রতিষ্ঠানের নেতৃত্ব ও সেবা সম্পর্কে জানতে যোগাযোগ করুন।** Do not infer extra qualifications or memberships from the cards without approval.
+- Show a real stock portrait only as a conspicuous **“Demo image — not the chairman / ডেমো ছবি — চেয়ারম্যানের ছবি নয়”** placeholder. It must not imply that the pictured person is the chairman, a lawyer at the firm, or endorses the firm. Prefer a neutral, separate placeholder layout; if that distinction is not visually clear, use an empty portrait placeholder instead. Remove the demo label when the real portrait is supplied and approved.
+- Store the eventual portrait as `public/images/chairman.jpg`; document how to replace it and update alt text. The demo image must not ship to production as if it were the real person.
+
+### Contact and office location
+
+Show a clear contact panel, opening contact methods with standard links:
+
+- **Phone:** +880 1886335544
+- **WhatsApp:** Message on WhatsApp
+- **Email:** cromwelllppr2@gmail.com
+- **Facebook:** Visit our Facebook page
+- **Address (English):** Green City Regency, Level 11; 26–27 Kakrail, Dhaka-1000.
+- **ঠিকানা (বাংলা):** গ্রিন সিটি রেজিন্সি, ১১ তলা; ২৬–২৭ কাকরাইল, ঢাকা-১০০০।
+- **Directions:** Open Google Maps.
+
+Do not fabricate office hours. A map link is sufficient; do not add a tracking-heavy embedded map. External links opened in a new tab should use `rel="noopener noreferrer"` and announce that behavior accessibly.
+
+### Footer and disclaimer
+
+Repeat the logo, firm name, relevant navigation, and key contact information. Do not claim a privacy policy or other document exists unless it is supplied.
+
+- Bangla disclaimer, exactly as provided: **এই ওয়েবসাইটের তথ্য সাধারণ সচেতনতার জন্য; এটি ব্যক্তিগত আইনগত পরামর্শ নয়। নির্দিষ্ট বিষয়ে প্রয়োজন হলে একজন যোগ্য আইনজীবীর পরামর্শ নিন।**
+- Proposed English counterpart, subject to legal review: **The information on this website is for general awareness and is not personal legal advice. Consult a qualified lawyer about your specific circumstances.**
+- Client-provided editorial verification note, for the project team rather than a claim on the public site: **এই সারাংশগুলো বাংলাদেশ সুপ্রিম কোর্টের বিচার বিভাগের মৌলিক অধিকারবিষয়ক তথ্যের ভিত্তিতে লেখা। প্রকাশের আগে মূল আইন ও বাংলা ভাষা আইনজীবী দিয়ে যাচাই করতে হবে।** Do not present the practice-area copy as based on a court source unless the underlying material and exact source are actually verified. If substantive legal summaries are added later, cite their primary sources and obtain legal and Bengali-language review before publishing.
+
+## 5. Image and logo requirements
+
+### Supplied logo
+
+- The client supplied the transparent navy-and-gold shield logo as `image-removebg-preview (4).png`. Copy the original asset into the project as `public/brand/logo.png`; do not redraw or distort it. The two business-card photos are reference material, not the logo and not approved chairman portraits.
+- Preserve aspect ratio, use a light background for contrast, and provide useful alt text. Do not crop the mark.
+- Generate an appropriately padded favicon from the supplied logo, including a readable small-size icon and an Apple touch icon. Use Next.js metadata conventions and test actual browser tabs. Avoid excessive transparent margins and retain sufficient contrast.
+
+### Real photography
+
+- Use actual licensed stock photographs, not AI-generated images or fake images of real clients. Suggested sources: law books and documents, courthouse columns, and law book on a desk.
+- Optional demo portrait reference: stock barrister portrait. This is not the chairman; label it as described above and review the image’s license and permitted use before including it.
+- Download approved images to `public/images/` rather than relying on unstable hotlinks. Record each source URL, photographer, license and download date in `IMAGE-CREDITS.md`, and check the Pexels license and image-specific rights. Do not imply that an identifiable person or unrelated court endorses the firm; do not imply a stock courthouse is a particular Bangladeshi court.
+- Compress and appropriately size images; serve modern formats where practical. Add descriptive alt text for meaningful images and empty alt text for purely decorative imagery.
+
+## 6. Technical requirements
+
+- **Stack:** Current stable Next.js with App Router, TypeScript and Tailwind CSS. Produce a genuine static export deployable to ordinary static hosting.
+- Configure `output: 'export'` in `next.config` and `trailingSlash: true` for `/en/` and `/bn/` static-host compatibility. `npm run build` must generate a deployable `out/` directory. Do not use server actions, API routes, middleware, server redirects, dynamic request-time rendering, or other features requiring a Next.js server.
+- The default `next/image` optimization API is unavailable with static export: use pre-optimized local images with standard image elements, `next/image` with `unoptimized`, or a compatible custom loader. Specify image dimensions to reduce layout shift.
+- Keep all copy, contact links, address, and practice-area data in clearly named TypeScript data files, with complete English and Bangla translations. Use the same source of truth for displayed values and link targets where appropriate.
+- Keep the language switch and mobile menu lightweight and accessible. Persisting language preference is optional; the site must work when JavaScript or storage is unavailable. Core contact links and section navigation must remain usable without JavaScript.
+- Use semantic landmarks, one H1 per localized page, correct heading nesting, explicit focus states, `lang="en"` or `lang="bn"` on each page’s HTML, WCAG 2.2 AA-oriented contrast and keyboard behavior, and respect `prefers-reduced-motion`.
+- Set localized page titles and meta descriptions, canonical URLs and reciprocal `hreflang` entries only after the production domain is known. Avoid hard-coded placeholder domains in published metadata. Provide localized Open Graph text and a simple share image if an approved asset is available. Ensure the site can be indexed; generate sitemap/robots only when the final domain is known.
+- Do not add tracking, analytics, cookies, third-party widgets or unrequested integrations in version 1. No client secrets are needed.
+
+**Suggested project structure**
+
+```
+app/
+  page.tsx                 # English entry page with visible Bangla link
+  en/page.tsx
+  bn/page.tsx
+  layout.tsx
+  globals.css
+components/
+  header.tsx
+  hero.tsx
+  practice-areas.tsx
+  chairman.tsx
+  contact.tsx
+  footer.tsx
+content/
+  site.ts                  # Shared contact data and navigation targets
+  translations.ts          # English and Bangla copy
+public/
+  brand/logo.png
+  images/
+IMAGE-CREDITS.md
+README.md
+```
+
+Implementation may adapt this structure, but locale-specific HTML `lang` must remain correct on all routes; use appropriate route-group layouts or another static-compatible App Router structure. Add normal package and config files.
+
+**Technical references:** Next.js static exports and static export image limitations.
+
+## 7. Acceptance criteria
+
+### Content and visual
+
+- [ ]  `/`, `/en/`, and `/bn/` render successfully from the exported static output.
+- [ ]  Both language versions include all sections, the five requested practice areas, the correct contact details, and a working language switch; no untranslated interface strings remain apart from approved proper names.
+- [ ]  The site uses the supplied logo and a recognizable logo-derived favicon without distortion.
+- [ ]  The design is predominantly white with tasteful navy and gold accents, responsive across mobile, tablet and desktop.
+- [ ]  Real law-related photos are licensed and documented. Any stock chairman image is visibly marked as a demo, does not misrepresent the person, and is replaced or removed before launch.
+- [ ]  No invented credentials, professional authorizations, client stories, outcome guarantees, working hours, or jurisdictional claims appear.
+- [ ]  The exact Bangla disclaimer appears, with the English counterpart in the English version; legal review is complete before launch.
+
+### Functionality and quality
+
+- [ ]  Phone, email, WhatsApp, Facebook, and Maps links point to the exact supplied destinations; test each one.
+- [ ]  Mobile navigation opens and closes via keyboard and pointer; focus remains visible. Core navigation and contact links work without JavaScript.
+- [ ]  Language switching preserves section fragments when possible and selects correct `lang` values and translated metadata.
+- [ ]  Images include appropriate alternative text and dimensions; no broken assets, layout overflow or browser console errors.
+- [ ]  Run `npm run build`, serve the generated `out/` directory with a static server, and test all routes, internal anchors, icons and assets. Verify keyboard navigation, contrast, reduced motion, and mobile layouts. Run Lighthouse as a diagnostic and fix meaningful issues rather than claiming unmeasured scores.
+- [ ]  The README explains setup, development, static build and deployment, content editing, logo/favicon updates, chairman portrait replacement, image licensing, and how to set production-domain metadata.
+
+## 8. Handoff and launch checklist
+
+**Antigravity deliverables:** Complete source code, project configuration, asset-credit log, README, and deployable `out/` build. Provide a concise list of any issues that could not be tested.
+
+**Client inputs needed before launch:**
+
+1. Confirm the chairman’s name, Bengali spelling, title, role, and any credentials to publish.
+2. Supply the actual chairman photograph and permission to use it; replace or remove the stock placeholder.
+3. Have a qualified lawyer review all English and Bangla copy, services, disclaimer, and any substantive legal claims.
+4. Confirm address, contact links, branding permissions, and the production domain; verify all third-party image rights.
+5. Supply any desired verified biography, office hours, privacy policy, and hosting details; none are assumed.
